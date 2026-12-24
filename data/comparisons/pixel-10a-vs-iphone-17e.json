@@ -1,0 +1,33 @@
+{
+  "id": "pixel-10a-vs-iphone-17e",
+  "title": "Pixel 10a vs iPhone 17e",
+  "subtitle": "2026 Midrange Showdown",
+  "category": "smartphones",
+  "tier": "midrange",
+  "productIds": ["google-pixel-10a", "apple-iphone-17e"],
+  "featuredMetrics": [
+    "peakBrightnessNits",
+    "refreshRateHz",
+    "batteryMah",
+    "storageBaseGb",
+    "weightGrams",
+    "wiredChargingW"
+  ],
+  "formats": ["short-vertical", "long-horizontal"],
+  "audio": {
+    "musicTrack": "audio/music/ES_Theories - Out To The World.mp3",
+    "sfx": {
+      "transition": "audio/sfx/ES_Designed, Whoosh, Soft Resonant - Epidemic Sound.mp3",
+      "scoreReveal": "audio/sfx/ES_User Interface, Alert, Alert Chime, Bell, Bright, Positive - Epidemic Sound.mp3",
+      "winner": "audio/sfx/ES_User Interface, Misc, Completions, Melodic, Success - Epidemic Sound.mp3"
+    }
+  },
+  "verdict": {
+    "winnerId": "google-pixel-10a",
+    "summary": "The Pixel 10a delivers a 120 Hz 3,000-nit screen, bigger 5,100 mAh battery, and ultrawide camera for $100 less—while the iPhone 17e wins on A19 speed, 256 GB base storage, and 169 g weight.",
+    "highlights": {
+      "google-pixel-10a": "120 Hz screen, brighter display, IP68, and $100 lower price",
+      "apple-iphone-17e": "Flagship A19 chip, 256 GB storage, MagSafe, and 169 g body"
+    }
+  }
+}

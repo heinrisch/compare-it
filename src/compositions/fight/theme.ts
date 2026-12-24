@@ -1,5 +1,5 @@
 import { compareMetric } from "../../data/compare.js";
-import type { Product } from "../../data/schema.js";
+import type { Comparison, Product } from "../../data/schema.js";
 
 export const FIGHT_FPS = 30;
 export const FIGHT_TOTAL_FRAMES = 795;
@@ -56,7 +56,7 @@ export const SNAP_SPRING = {
 export type FightRoundConfig = {
   roundNumber: number;
   title: string;
-  key: "peakBrightnessNits" | "batteryMah" | "mainCameraMp" | "weightGrams" | "priceUsd";
+  key: string;
   note?: string;
 };
 
@@ -84,6 +84,85 @@ export type FightAudioConfig = {
   swooshSfx: string;
   impactSfx: string;
 };
+
+export const DEFAULT_FIGHT_AUDIO: FightAudioConfig = {
+  musicTrack: "audio/music/ES_Off Duty - Velee.mp3",
+  bellSfx: "audio/sfx/ES_User Interface, Misc, Completions, Melodic, Success - Epidemic Sound.mp3",
+  swooshSfx: "audio/sfx/ES_Designed, Whoosh, Soft Resonant - Epidemic Sound.mp3",
+  impactSfx:
+    "audio/sfx/ES_User Interface, Alert, Alert Chime, Bell, Bright, Positive - Epidemic Sound.mp3",
+};
+
+export function buildFightRounds(
+  comparison: Comparison,
+  productA: Product,
+  productB: Product,
+): readonly FightRoundConfig[] {
+  const numericKeys = comparison.featuredMetrics.filter((key) => {
+    const specA = productA.specs[key];
+    const specB = productB.specs[key];
+    return specA && specB && typeof specA.value === "number" && typeof specB.value === "number";
+  });
+  const selected = numericKeys.slice(0, 4);
+  const rounds: FightRoundConfig[] = selected.map((key, idx) => {
+    const spec = productA.specs[key];
+    const note = spec?.higherIsBetter === false ? "Lower number takes the round" : undefined;
+    return {
+      roundNumber: idx + 1,
+      title: spec?.label ?? key,
+      key,
+      ...(note ? { note } : {}),
+    };
+  });
+  rounds.push({
+    roundNumber: rounds.length + 1,
+    title: "Starting Price",
+    key: "priceUsd",
+    note: "Lower price takes the round",
+  });
+  return rounds;
+}
+
+export function buildHookHeadline(productA: Product, productB: Product, tier: string): string {
+  const diff = Math.abs(productA.priceUsd - productB.priceUsd);
+  const nouns: Record<string, string> = {
+    smartphones: "phone",
+    headphones: "pair",
+    handhelds: "handheld",
+  };
+  const noun = nouns[productA.category] ?? "pick";
+  const label = tier === "flagship" ? tier : `${tier} ${noun}`;
+  if (diff === 0) {
+    return `Same price — which ${label} wins?`;
+  }
+  return `Is the $${diff.toLocaleString("en-US")} cheaper ${label} actually better?`;
+}
+
+export function buildTensionNote(
+  roundIndex: number,
+  tally: { scoreA: number; scoreB: number },
+  productA: Product,
+  productB: Product,
+  totalRounds: number,
+): string | undefined {
+  if (roundIndex !== totalRounds - 2) {
+    return undefined;
+  }
+  if (tally.scoreA === tally.scoreB) {
+    return `Tied ${tally.scoreA}–${tally.scoreB} — Price decides it →`;
+  }
+  const leader = tally.scoreA > tally.scoreB ? productA.brand : productB.brand;
+  return `${leader} leads ${Math.max(tally.scoreA, tally.scoreB)}–${Math.min(tally.scoreA, tally.scoreB)} — Price next →`;
+}
+
+export function resolveCornerPalette(productA: Product, productB: Product) {
+  return {
+    accentA: productA.accentColor,
+    softA: `${productA.accentColor}16`,
+    accentB: productB.accentColor,
+    softB: `${productB.accentColor}16`,
+  };
+}
 
 function computeShareA(numericA: number, numericB: number, lowerIsBetter: boolean): number {
   const total = numericA + numericB;
@@ -145,11 +224,12 @@ export function computeRunningScore(
   roundIndex: number,
   productA: Product,
   productB: Product,
+  rounds: readonly FightRoundConfig[] = FIGHT_ROUNDS,
 ): { scoreA: number; scoreB: number } {
   let scoreA = 0;
   let scoreB = 0;
   for (let i = 0; i <= roundIndex; i += 1) {
-    const round = FIGHT_ROUNDS[i];
+    const round = rounds[i];
     if (!round) {
       continue;
     }
@@ -167,8 +247,9 @@ export function computeRunningScore(
 export function computeFinalTally(
   productA: Product,
   productB: Product,
+  rounds: readonly FightRoundConfig[] = FIGHT_ROUNDS,
 ): { scoreA: number; scoreB: number } {
-  const tally = computeRunningScore(FIGHT_ROUNDS.length - 1, productA, productB);
+  const tally = computeRunningScore(rounds.length - 1, productA, productB, rounds);
   if (productA.reviews.averageScore > productB.reviews.averageScore) {
     return { scoreA: tally.scoreA + 1, scoreB: tally.scoreB };
   }

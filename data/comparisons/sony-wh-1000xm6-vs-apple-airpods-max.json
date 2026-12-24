@@ -1,0 +1,32 @@
+{
+  "id": "sony-wh-1000xm6-vs-apple-airpods-max",
+  "title": "WH-1000XM6 vs AirPods Max",
+  "subtitle": "Flagship ANC Headphones Battle",
+  "category": "headphones",
+  "tier": "flagship",
+  "productIds": ["sony-wh-1000xm6", "apple-airpods-max"],
+  "featuredMetrics": [
+    "batteryHoursAnc",
+    "weightGrams",
+    "fastChargePlaybackHrs",
+    "driverSizeMm",
+    "bluetoothMultipoint"
+  ],
+  "formats": ["short-vertical", "long-horizontal"],
+  "audio": {
+    "musicTrack": "audio/music/ES_Theories - Out To The World.mp3",
+    "sfx": {
+      "transition": "audio/sfx/ES_Designed, Whoosh, Soft Resonant - Epidemic Sound.mp3",
+      "scoreReveal": "audio/sfx/ES_User Interface, Alert, Alert Chime, Bell, Bright, Positive - Epidemic Sound.mp3",
+      "winner": "audio/sfx/ES_User Interface, Misc, Completions, Melodic, Success - Epidemic Sound.mp3"
+    }
+  },
+  "verdict": {
+    "winnerId": "sony-wh-1000xm6",
+    "summary": "Sony wins decisively on battery life (30 vs. 20 hrs), weight (132 g lighter), folding portability, and $100 lower price—while AirPods Max remain unbeatable for Apple ecosystem buyers.",
+    "highlights": {
+      "sony-wh-1000xm6": "30-hour battery, 132 g lighter, foldable, and $100 less",
+      "apple-airpods-max": "40 mm drivers, aluminum build, and instant Apple switching"
+    }
+  }
+}

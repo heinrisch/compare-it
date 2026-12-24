@@ -10,26 +10,29 @@ import {
   SLAM_SPRING,
   SNAP_SPRING,
   type FightRoundConfig,
+  buildTensionNote,
   computeRunningScore,
+  resolveCornerPalette,
   resolveFightRound,
 } from "./theme.js";
 
 export type FightRoundSceneProps = {
   round: FightRoundConfig;
   roundIndex: number;
+  rounds: readonly FightRoundConfig[];
   productA: Product;
   productB: Product;
 };
 
-type ScoreboardProps = {
+const Scoreboard: FC<{
   brandA: string;
   brandB: string;
+  palette: ReturnType<typeof resolveCornerPalette>;
   scoreA: number;
   scoreB: number;
   roundNumber: number;
-};
-
-const Scoreboard: FC<ScoreboardProps> = ({ brandA, brandB, scoreA, scoreB, roundNumber }) => (
+  totalRounds: number;
+}> = ({ brandA, brandB, palette, scoreA, scoreB, roundNumber, totalRounds }) => (
   <div
     style={{
       display: "flex",
@@ -44,8 +47,8 @@ const Scoreboard: FC<ScoreboardProps> = ({ brandA, brandB, scoreA, scoreB, round
     <div
       style={{
         flex: 1,
-        backgroundColor: FIGHT_COLORS.cornerASoft,
-        color: FIGHT_COLORS.cornerA,
+        backgroundColor: palette.softA,
+        color: palette.accentA,
         padding: "14px 22px",
         display: "flex",
         justifyContent: "space-between",
@@ -65,13 +68,13 @@ const Scoreboard: FC<ScoreboardProps> = ({ brandA, brandB, scoreA, scoreB, round
         letterSpacing: "0.08em",
       }}
     >
-      RD {roundNumber}/5
+      RD {roundNumber}/{totalRounds}
     </div>
     <div
       style={{
         flex: 1,
-        backgroundColor: FIGHT_COLORS.cornerBSoft,
-        color: FIGHT_COLORS.cornerB,
+        backgroundColor: palette.softB,
+        color: palette.accentB,
         padding: "14px 22px",
         display: "flex",
         justifyContent: "space-between",
@@ -84,7 +87,7 @@ const Scoreboard: FC<ScoreboardProps> = ({ brandA, brandB, scoreA, scoreB, round
   </div>
 );
 
-type FighterStatCardProps = {
+const FighterStatCard: FC<{
   product: Product;
   valueDisplay: string;
   bgTint: string;
@@ -92,17 +95,7 @@ type FighterStatCardProps = {
   isWinner: boolean;
   stampProgress: number;
   diffLabel: string;
-};
-
-const FighterStatCard: FC<FighterStatCardProps> = ({
-  product,
-  valueDisplay,
-  bgTint,
-  accent,
-  isWinner,
-  stampProgress,
-  diffLabel,
-}) => (
+}> = ({ product, valueDisplay, bgTint, accent, isWinner, stampProgress, diffLabel }) => (
   <div
     style={{
       flex: 1,
@@ -123,11 +116,11 @@ const FighterStatCard: FC<FighterStatCardProps> = ({
     <div style={{ fontSize: 20, fontWeight: 700, color: FIGHT_COLORS.muted }}>{product.name}</div>
     <div
       style={{
-        fontSize: 52,
+        fontSize: 48,
         fontWeight: 800,
         color: isWinner ? accent : FIGHT_COLORS.ink,
         letterSpacing: "-0.03em",
-        lineHeight: 1.04,
+        lineHeight: 1.06,
       }}
     >
       {valueDisplay}
@@ -152,11 +145,13 @@ const FighterStatCard: FC<FighterStatCardProps> = ({
   </div>
 );
 
-const TugOfWarBar: FC<{ shareA: number; progress: number }> = ({ shareA, progress }) => {
-  const animatedShare = 50 + (shareA * 100 - 50) * progress;
-  const widthA = Math.round(animatedShare);
+const TugOfWarBar: FC<{
+  shareA: number;
+  palette: ReturnType<typeof resolveCornerPalette>;
+  progress: number;
+}> = ({ shareA, palette, progress }) => {
+  const widthA = Math.round(50 + (shareA * 100 - 50) * progress);
   const widthB = 100 - widthA;
-
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       <div
@@ -183,18 +178,19 @@ const TugOfWarBar: FC<{ shareA: number; progress: number }> = ({ shareA, progres
           boxShadow: "inset 0 2px 6px rgba(15, 23, 42, 0.08)",
         }}
       >
-        <div style={{ width: `${widthA}%`, backgroundColor: FIGHT_COLORS.cornerA }} />
+        <div style={{ width: `${widthA}%`, backgroundColor: palette.accentA }} />
         <div style={{ width: 4, backgroundColor: FIGHT_COLORS.surface }} />
-        <div style={{ width: `${widthB}%`, backgroundColor: FIGHT_COLORS.cornerB }} />
+        <div style={{ width: `${widthB}%`, backgroundColor: palette.accentB }} />
       </div>
     </div>
   );
 };
 
-const RoundHeader: FC<{ round: FightRoundConfig; showTension: boolean }> = ({
-  round,
-  showTension,
-}) => (
+const RoundHeader: FC<{
+  round: FightRoundConfig;
+  totalRounds: number;
+  tensionNote?: string;
+}> = ({ round, totalRounds, tensionNote }) => (
   <div
     style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}
   >
@@ -222,11 +218,11 @@ const RoundHeader: FC<{ round: FightRoundConfig; showTension: boolean }> = ({
         marginTop: 16,
       }}
     >
-      Round {round.roundNumber} of 5
+      Round {round.roundNumber} of {totalRounds}
     </div>
     <div
       style={{
-        fontSize: 58,
+        fontSize: 54,
         fontWeight: 800,
         color: FIGHT_COLORS.ink,
         letterSpacing: "-0.03em",
@@ -241,7 +237,7 @@ const RoundHeader: FC<{ round: FightRoundConfig; showTension: boolean }> = ({
         {round.note}
       </div>
     ) : null}
-    {showTension ? (
+    {tensionNote ? (
       <div
         style={{
           marginTop: 14,
@@ -253,7 +249,7 @@ const RoundHeader: FC<{ round: FightRoundConfig; showTension: boolean }> = ({
           fontWeight: 700,
         }}
       >
-        Tied 2–2 — Price decides it →
+        {tensionNote}
       </div>
     ) : null}
   </div>
@@ -262,20 +258,27 @@ const RoundHeader: FC<{ round: FightRoundConfig; showTension: boolean }> = ({
 export const FightRoundScene: FC<FightRoundSceneProps> = ({
   round,
   roundIndex,
+  rounds,
   productA,
   productB,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const palette = resolveCornerPalette(productA, productB);
   const resolved = resolveFightRound(round, productA, productB);
   const revealed = frame >= ROUND_REVEAL_FRAME;
-  const tally = computeRunningScore(revealed ? roundIndex : roundIndex - 1, productA, productB);
+  const tally = computeRunningScore(
+    revealed ? roundIndex : roundIndex - 1,
+    productA,
+    productB,
+    rounds,
+  );
   const enter = spring({ frame, fps, config: SNAP_SPRING });
   const barProgress = spring({ frame: frame - 6, fps, config: SNAP_SPRING });
   const stamp = spring({ frame: frame - ROUND_REVEAL_FRAME, fps, config: SLAM_SPRING });
-  const aWins = revealed && resolved.winnerId === productA.id;
-  const bWins = revealed && resolved.winnerId === productB.id;
-  const showTension = round.roundNumber === 4 && revealed;
+  const tensionNote = revealed
+    ? buildTensionNote(roundIndex, tally, productA, productB, rounds.length)
+    : undefined;
 
   return (
     <AbsoluteFill
@@ -292,13 +295,13 @@ export const FightRoundScene: FC<FightRoundSceneProps> = ({
       <Scoreboard
         brandA={productA.brand}
         brandB={productB.brand}
+        palette={palette}
         scoreA={tally.scoreA}
         scoreB={tally.scoreB}
         roundNumber={round.roundNumber}
+        totalRounds={rounds.length}
       />
-
-      <RoundHeader round={round} showTension={showTension} />
-
+      <RoundHeader round={round} totalRounds={rounds.length} tensionNote={tensionNote} />
       <div
         style={{
           display: "flex",
@@ -309,24 +312,23 @@ export const FightRoundScene: FC<FightRoundSceneProps> = ({
         <FighterStatCard
           product={productA}
           valueDisplay={resolved.displayA}
-          bgTint={FIGHT_COLORS.cornerASoft}
-          accent={FIGHT_COLORS.cornerA}
-          isWinner={aWins}
+          bgTint={palette.softA}
+          accent={palette.accentA}
+          isWinner={revealed && resolved.winnerId === productA.id}
           stampProgress={stamp}
           diffLabel={resolved.diffLabel}
         />
         <FighterStatCard
           product={productB}
           valueDisplay={resolved.displayB}
-          bgTint={FIGHT_COLORS.cornerBSoft}
-          accent={FIGHT_COLORS.cornerB}
-          isWinner={bWins}
+          bgTint={palette.softB}
+          accent={palette.accentB}
+          isWinner={revealed && resolved.winnerId === productB.id}
           stampProgress={stamp}
           diffLabel={resolved.diffLabel}
         />
       </div>
-
-      <TugOfWarBar shareA={resolved.shareA} progress={barProgress} />
+      <TugOfWarBar shareA={resolved.shareA} palette={palette} progress={barProgress} />
     </AbsoluteFill>
   );
 };

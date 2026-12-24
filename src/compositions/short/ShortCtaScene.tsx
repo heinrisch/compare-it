@@ -153,7 +153,12 @@ const ActionButton: FC<{
   </div>
 );
 
-const CtaHeader: FC<{ accentA: string; accentB: string }> = ({ accentA, accentB }) => (
+const CtaHeader: FC<{
+  brandA: string;
+  brandB: string;
+  accentA: string;
+  accentB: string;
+}> = ({ brandA, brandB, accentA, accentB }) => (
   <div style={{ textAlign: "center" }}>
     <div
       style={{
@@ -176,8 +181,8 @@ const CtaHeader: FC<{ accentA: string; accentB: string }> = ({ accentA, accentB 
         marginTop: 10,
       }}
     >
-      Comment <span style={{ color: accentA }}>Apple</span> or{" "}
-      <span style={{ color: accentB }}>Samsung</span>
+      Comment <span style={{ color: accentA }}>{brandA}</span> or{" "}
+      <span style={{ color: accentB }}>{brandB}</span>
     </div>
     <div style={{ fontSize: 24, color: COLORS.muted, marginTop: 10 }}>
       Which one are you picking?
@@ -204,7 +209,12 @@ export const ShortCtaScene: FC<ShortCtaSceneProps> = ({ productA, productB }) =>
         gap: 32,
       }}
     >
-      <CtaHeader accentA={productA.accentColor} accentB={productB.accentColor} />
+      <CtaHeader
+        brandA={productA.brand}
+        brandB={productB.brand}
+        accentA={productA.accentColor}
+        accentB={productB.accentColor}
+      />
       <div
         style={{
           display: "flex",
@@ -213,8 +223,8 @@ export const ShortCtaScene: FC<ShortCtaSceneProps> = ({ productA, productB }) =>
           transform: `translateY(${interpolate(teamsIn, [0, 1], [16, 0])}px)`,
         }}
       >
-        <TeamCard product={productA} label="Team Apple" />
-        <TeamCard product={productB} label="Team Samsung" />
+        <TeamCard product={productA} label={`Team ${productA.brand}`} />
+        <TeamCard product={productB} label={`Team ${productB.brand}`} />
       </div>
       <div style={{ display: "flex", gap: 18 }}>
         <ActionButton
@@ -241,7 +251,7 @@ export const ShortCtaScene: FC<ShortCtaSceneProps> = ({ productA, productB }) =>
           opacity: loopIn,
         }}
       >
-        Did you catch Beat 1&apos;s brightness gap? ↻
+        Did you catch Beat 1&apos;s big gap? ↻
       </div>
     </AbsoluteFill>
   );

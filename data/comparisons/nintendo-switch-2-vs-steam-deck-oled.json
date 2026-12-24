@@ -1,0 +1,32 @@
+{
+  "id": "nintendo-switch-2-vs-steam-deck-oled",
+  "title": "Switch 2 vs Steam Deck OLED",
+  "subtitle": "Portable Gaming Showdown",
+  "category": "handhelds",
+  "tier": "flagship",
+  "productIds": ["nintendo-switch-2", "steam-deck-oled"],
+  "featuredMetrics": [
+    "refreshRateHz",
+    "storageBaseGb",
+    "weightGrams",
+    "batteryHoursMax",
+    "displaySizeInches"
+  ],
+  "formats": ["short-vertical", "long-horizontal"],
+  "audio": {
+    "musicTrack": "audio/music/ES_Theories - Out To The World.mp3",
+    "sfx": {
+      "transition": "audio/sfx/ES_Designed, Whoosh, Soft Resonant - Epidemic Sound.mp3",
+      "scoreReveal": "audio/sfx/ES_User Interface, Alert, Alert Chime, Bell, Bright, Positive - Epidemic Sound.mp3",
+      "winner": "audio/sfx/ES_User Interface, Misc, Completions, Melodic, Success - Epidemic Sound.mp3"
+    }
+  },
+  "verdict": {
+    "winnerId": "steam-deck-oled",
+    "summary": "Steam Deck OLED wins on HDR OLED screen quality, 512 GB base storage, and up to 12-hour battery life—while Switch 2 is 106 g lighter, $50 cheaper, and owns Nintendo exclusives.",
+    "highlights": {
+      "nintendo-switch-2": "120 Hz VRR screen, 106 g lighter, 4K TV dock, and exclusives",
+      "steam-deck-oled": "HDR OLED display, double storage, and up to 12 hrs battery"
+    }
+  }
+}

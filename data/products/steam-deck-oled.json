@@ -1,0 +1,91 @@
+{
+  "id": "steam-deck-oled",
+  "name": "Steam Deck OLED",
+  "brand": "Valve",
+  "category": "handhelds",
+  "tier": "flagship",
+  "releaseDate": "2023-11",
+  "priceUsd": 549,
+  "tagline": "HDR OLED display, 512 GB NVMe SSD, up to 12-hour battery, and open PC gaming.",
+  "accentColor": "#0f172a",
+  "images": [
+    {
+      "id": "hero",
+      "path": "images/products/steam-deck-oled/hero.jpg",
+      "role": "hero",
+      "alt": "Valve Steam Deck OLED handheld gaming PC silhouette with glowing red rim light",
+      "sourceUrl": "https://www.steamdeck.com/en/oled",
+      "attribution": "Valve Official Steam Deck Press Asset"
+    }
+  ],
+  "specs": {
+    "displaySizeInches": {
+      "label": "Screen Size",
+      "value": 7.4,
+      "displayValue": "7.4\" OLED",
+      "unit": "in",
+      "higherIsBetter": true
+    },
+    "refreshRateHz": {
+      "label": "Refresh Rate",
+      "value": 90,
+      "displayValue": "90 Hz HDR",
+      "unit": "Hz",
+      "higherIsBetter": true
+    },
+    "storageBaseGb": {
+      "label": "Base Storage",
+      "value": 512,
+      "displayValue": "512 GB",
+      "unit": "GB",
+      "higherIsBetter": true
+    },
+    "weightGrams": {
+      "label": "Weight",
+      "value": 640,
+      "displayValue": "640 g",
+      "unit": "g",
+      "higherIsBetter": false
+    },
+    "batteryHoursMax": {
+      "label": "Max Battery",
+      "value": 12,
+      "displayValue": "12 hrs",
+      "unit": "hrs",
+      "higherIsBetter": true
+    }
+  },
+  "reviews": {
+    "sources": [
+      {
+        "publication": "IGN",
+        "score": 9.0,
+        "maxScore": 10,
+        "normalizedScore": 90,
+        "quote": "The definitive handheld PC with a stunning HDR OLED display and quieter fan."
+      },
+      {
+        "publication": "PCMag",
+        "score": 4.5,
+        "maxScore": 5,
+        "normalizedScore": 90,
+        "quote": "The gold standard for portable PC gaming with huge battery efficiency gains."
+      }
+    ],
+    "averageScore": 90,
+    "tldr": {
+      "summary": "Still the gold standard for portable PC gaming: gorgeous 1,000-nit HDR OLED, double the base storage, and nearly double the battery endurance of Switch 2.",
+      "pros": [
+        "Stunning 7.4\" HDR OLED screen with true blacks",
+        "512 GB NVMe SSD base storage and up to 12 hrs battery",
+        "Full open Steam/PC library and dual trackpads"
+      ],
+      "cons": [
+        "Heavier and chunkier at 640 g",
+        "800p screen capped at 90 Hz",
+        "No Nintendo first-party exclusives"
+      ],
+      "bestFor": "PC gamers with an existing Steam library who prioritize screen quality and battery life."
+    }
+  }
+}

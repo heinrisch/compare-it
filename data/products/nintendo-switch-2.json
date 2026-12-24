@@ -1,0 +1,98 @@
+{
+  "id": "nintendo-switch-2",
+  "name": "Switch 2",
+  "brand": "Nintendo",
+  "category": "handhelds",
+  "tier": "flagship",
+  "releaseDate": "2025-06",
+  "priceUsd": 499,
+  "tagline": "7.9\" 120 Hz VRR display, magnetic Joy-Con 2, and 4K docked Nintendo exclusives.",
+  "accentColor": "#dc2626",
+  "images": [
+    {
+      "id": "hero",
+      "path": "images/products/nintendo-switch-2/hero.png",
+      "role": "hero",
+      "alt": "Nintendo Switch 2 console in handheld mode with Joy-Con 2 controllers attached",
+      "sourceUrl": "https://www.nintendo.com/us/gaming-systems/switch-2/",
+      "attribution": "Nintendo / Super Mario Wiki Press Asset"
+    }
+  ],
+  "specs": {
+    "displaySizeInches": {
+      "label": "Screen Size",
+      "value": 7.9,
+      "displayValue": "7.9\" LCD",
+      "unit": "in",
+      "higherIsBetter": true
+    },
+    "refreshRateHz": {
+      "label": "Refresh Rate",
+      "value": 120,
+      "displayValue": "120 Hz VRR",
+      "unit": "Hz",
+      "higherIsBetter": true
+    },
+    "storageBaseGb": {
+      "label": "Base Storage",
+      "value": 256,
+      "displayValue": "256 GB",
+      "unit": "GB",
+      "higherIsBetter": true
+    },
+    "weightGrams": {
+      "label": "Weight",
+      "value": 534,
+      "displayValue": "534 g",
+      "unit": "g",
+      "higherIsBetter": false
+    },
+    "batteryHoursMax": {
+      "label": "Max Battery",
+      "value": 6.5,
+      "displayValue": "6.5 hrs",
+      "unit": "hrs",
+      "higherIsBetter": true
+    }
+  },
+  "reviews": {
+    "sources": [
+      {
+        "publication": "Metacritic",
+        "score": 82,
+        "maxScore": 100,
+        "normalizedScore": 82,
+        "quote": "A welcome generational leap with 4K docking and backwards compatibility."
+      },
+      {
+        "publication": "PCMag",
+        "score": 4.0,
+        "maxScore": 5,
+        "normalizedScore": 80,
+        "quote": "A better Switch in almost every way, shorter battery life aside."
+      },
+      {
+        "publication": "IGN",
+        "score": 7.0,
+        "maxScore": 10,
+        "normalizedScore": 70,
+        "quote": "Vital hardware upgrade, though battery life and LCD screen lag expectations."
+      }
+    ],
+    "averageScore": 77,
+    "tldr": {
+      "summary": "Lighter, larger 120 Hz screen, and effortless TV docking for Nintendo exclusives—held back by shorter 6.5-hour battery life and an LCD instead of OLED.",
+      "pros": [
+        "106 g lighter than Steam Deck OLED (534 g vs. 640 g)",
+        "Larger 7.9\" 1080p 120 Hz VRR display",
+        "Seamless 4K TV dock and Nintendo exclusives"
+      ],
+      "cons": [
+        "Uses LCD instead of HDR OLED",
+        "256 GB base storage fills quickly",
+        "Shorter max battery life (6.5 hrs vs. 12 hrs)"
+      ],
+      "bestFor": "Families and Nintendo fans who switch often between handheld and TV play."
+    }
+  }
+}

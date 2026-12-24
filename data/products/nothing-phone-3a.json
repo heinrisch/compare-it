@@ -1,0 +1,125 @@
+{
+  "id": "nothing-phone-3a",
+  "name": "Nothing Phone (3a)",
+  "brand": "Nothing",
+  "category": "smartphones",
+  "tier": "budget",
+  "releaseDate": "2025-03",
+  "priceUsd": 379,
+  "tagline": "Transparent design, Glyph lights, large 120 Hz AMOLED, and 50 W charging for $379.",
+  "accentColor": "#1f2937",
+  "images": [
+    {
+      "id": "hero",
+      "path": "images/products/nothing-phone-3a/hero.jpg",
+      "role": "hero",
+      "alt": "Nothing Phone (3a) in White showing transparent rear Glyph design and front display",
+      "sourceUrl": "https://nothing.tech/",
+      "attribution": "Nothing / Elkjop Official Product Gallery"
+    }
+  ],
+  "specs": {
+    "displaySizeInches": {
+      "label": "Display Size",
+      "value": 6.77,
+      "displayValue": "6.77\"",
+      "unit": "in"
+    },
+    "refreshRateHz": {
+      "label": "Refresh Rate",
+      "value": 120,
+      "displayValue": "120 Hz",
+      "unit": "Hz",
+      "higherIsBetter": true
+    },
+    "peakBrightnessNits": {
+      "label": "Peak Brightness",
+      "value": 3000,
+      "displayValue": "3,000 nits",
+      "unit": "nits",
+      "higherIsBetter": true
+    },
+    "ramGb": {
+      "label": "RAM",
+      "value": 8,
+      "displayValue": "8 GB",
+      "unit": "GB",
+      "higherIsBetter": true
+    },
+    "storageBaseGb": {
+      "label": "Base Storage",
+      "value": 128,
+      "displayValue": "128 GB",
+      "unit": "GB",
+      "higherIsBetter": true
+    },
+    "mainCameraMp": {
+      "label": "Main Camera",
+      "value": 50,
+      "displayValue": "50 MP Triple",
+      "unit": "MP",
+      "higherIsBetter": true
+    },
+    "batteryMah": {
+      "label": "Battery",
+      "value": 5000,
+      "displayValue": "5,000 mAh",
+      "unit": "mAh",
+      "higherIsBetter": true
+    },
+    "wiredChargingW": {
+      "label": "Wired Charging",
+      "value": 50,
+      "displayValue": "50 W",
+      "unit": "W",
+      "higherIsBetter": true
+    },
+    "weightGrams": {
+      "label": "Weight",
+      "value": 201,
+      "displayValue": "201 g",
+      "unit": "g",
+      "higherIsBetter": false
+    },
+    "osUpdateYears": {
+      "label": "OS Updates",
+      "value": 3,
+      "displayValue": "3 yrs",
+      "unit": "yrs",
+      "higherIsBetter": true
+    }
+  },
+  "reviews": {
+    "sources": [
+      {
+        "publication": "Notebookcheck",
+        "score": 83.6,
+        "maxScore": 100,
+        "normalizedScore": 83.6,
+        "quote": "Elegant all-rounder with a bright 120 Hz AMOLED panel and smooth daily speed."
+      },
+      {
+        "publication": "PCMag",
+        "score": 4.0,
+        "maxScore": 5,
+        "normalizedScore": 80,
+        "quote": "Standout sub-$400 design, big display, and dependable battery life."
+      }
+    ],
+    "averageScore": 82,
+    "tldr": {
+      "summary": "Unmatched style and fast 50 W charging for $379, backed by a huge 120 Hz AMOLED display—though its 3-year OS support lags Google and Apple.",
+      "pros": [
+        "Iconic transparent design with Glyph LED interface",
+        "Fast 50 W wired charging and 6.77\" 120 Hz AMOLED",
+        "$120 cheaper than the Pixel 10a"
+      ],
+      "cons": [
+        "Only 3 major Android OS updates",
+        "Heavier at 201 g",
+        "Limited US 5G carrier bands"
+      ],
+      "bestFor": "Style-conscious buyers who want a big screen, fast charging, and max value under $400."
+    }
+  }
+}

@@ -9,11 +9,18 @@ import {
   useVideoConfig,
 } from "remotion";
 import type { Product } from "../../data/schema.js";
-import { FIGHT_COLORS, FIGHT_FONT, SAFE_PADDING, SNAP_SPRING } from "./theme.js";
+import {
+  FIGHT_COLORS,
+  FIGHT_FONT,
+  SAFE_PADDING,
+  SNAP_SPRING,
+  resolveCornerPalette,
+} from "./theme.js";
 
 export type FightCtaSceneProps = {
   productA: Product;
   productB: Product;
+  firstRoundTitle: string;
 };
 
 type ActionKind = "like" | "subscribe";
@@ -32,11 +39,9 @@ const ACTION_ICONS: Record<ActionKind, () => ReactElement> = {
 
 const TeamPill: FC<{
   product: Product;
-  label: string;
   accent: string;
   softBg: string;
-  scale: number;
-}> = ({ product, label, accent, softBg, scale }) => {
+}> = ({ product, accent, softBg }) => {
   const hero = product.images[0];
   return (
     <div
@@ -68,12 +73,7 @@ const TeamPill: FC<{
         {hero ? (
           <Img
             src={staticFile(hero.path)}
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "contain",
-              transform: `scale(${scale})`,
-            }}
+            style={{ width: "92%", height: "92%", objectFit: "contain" }}
           />
         ) : null}
       </div>
@@ -97,7 +97,7 @@ const TeamPill: FC<{
               flexShrink: 0,
             }}
           />
-          <span>{label}</span>
+          <span>Team {product.brand}</span>
         </div>
         <div style={{ fontSize: 22, fontWeight: 700, color: FIGHT_COLORS.ink, marginTop: 2 }}>
           {product.name}
@@ -167,7 +167,12 @@ const CompactActionPill: FC<{
   </div>
 );
 
-const CtaHeader: FC = () => (
+const CtaHeader: FC<{ brandA: string; brandB: string; accentA: string; accentB: string }> = ({
+  brandA,
+  brandB,
+  accentA,
+  accentB,
+}) => (
   <div style={{ textAlign: "center" }}>
     <div
       style={{
@@ -190,8 +195,8 @@ const CtaHeader: FC = () => (
         marginTop: 10,
       }}
     >
-      Comment <span style={{ color: FIGHT_COLORS.cornerA }}>Apple</span> or{" "}
-      <span style={{ color: FIGHT_COLORS.cornerB }}>Samsung</span>
+      Comment <span style={{ color: accentA }}>{brandA}</span> or{" "}
+      <span style={{ color: accentB }}>{brandB}</span>
     </div>
     <div style={{ fontSize: 25, fontWeight: 600, color: FIGHT_COLORS.muted, marginTop: 10 }}>
       Which one are you picking?
@@ -199,9 +204,10 @@ const CtaHeader: FC = () => (
   </div>
 );
 
-export const FightCtaScene: FC<FightCtaSceneProps> = ({ productA, productB }) => {
+export const FightCtaScene: FC<FightCtaSceneProps> = ({ productA, productB, firstRoundTitle }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const palette = resolveCornerPalette(productA, productB);
   const teamsIn = spring({ frame: frame - 6, fps, config: SNAP_SPRING });
   const actionsIn = spring({ frame: frame - 14, fps, config: SNAP_SPRING });
   const loopIn = spring({ frame: frame - 24, fps, config: SNAP_SPRING });
@@ -218,8 +224,12 @@ export const FightCtaScene: FC<FightCtaSceneProps> = ({ productA, productB }) =>
         gap: 32,
       }}
     >
-      <CtaHeader />
-
+      <CtaHeader
+        brandA={productA.brand}
+        brandB={productB.brand}
+        accentA={palette.accentA}
+        accentB={palette.accentB}
+      />
       <div
         style={{
           display: "flex",
@@ -228,41 +238,27 @@ export const FightCtaScene: FC<FightCtaSceneProps> = ({ productA, productB }) =>
           transform: `translateY(${interpolate(teamsIn, [0, 1], [16, 0])}px)`,
         }}
       >
-        <TeamPill
-          product={productA}
-          label="Team Apple"
-          accent={FIGHT_COLORS.cornerA}
-          softBg={FIGHT_COLORS.cornerASoft}
-          scale={1.06}
-        />
-        <TeamPill
-          product={productB}
-          label="Team Samsung"
-          accent={FIGHT_COLORS.cornerB}
-          softBg={FIGHT_COLORS.cornerBSoft}
-          scale={1.24}
-        />
+        <TeamPill product={productA} accent={palette.accentA} softBg={palette.softA} />
+        <TeamPill product={productB} accent={palette.accentB} softBg={palette.softB} />
       </div>
-
       <div style={{ display: "flex", gap: 18 }}>
         <CompactActionPill
           kind="like"
           title="Like"
           subtitle="If this helped"
-          accent={FIGHT_COLORS.cornerB}
-          softBg={FIGHT_COLORS.cornerBSoft}
+          accent={palette.accentB}
+          softBg={palette.softB}
           progress={actionsIn}
         />
         <CompactActionPill
           kind="subscribe"
           title="Subscribe"
           subtitle="More matchups"
-          accent={FIGHT_COLORS.cornerA}
-          softBg={FIGHT_COLORS.cornerASoft}
+          accent={palette.accentA}
+          softBg={palette.softA}
           progress={actionsIn}
         />
       </div>
-
       <div
         style={{
           textAlign: "center",
@@ -273,7 +269,7 @@ export const FightCtaScene: FC<FightCtaSceneProps> = ({ productA, productB }) =>
           paddingTop: 8,
         }}
       >
-        Did you catch Round 1&apos;s brightness gap? ↻
+        Did you catch Round 1&apos;s {firstRoundTitle.toLowerCase()} gap? ↻
       </div>
     </AbsoluteFill>
   );

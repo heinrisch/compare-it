@@ -17,6 +17,14 @@
     "waterResistance"
   ],
   "formats": ["short-vertical", "long-horizontal"],
+  "audio": {
+    "musicTrack": "audio/music/ES_Theories - Out To The World.mp3",
+    "sfx": {
+      "transition": "audio/sfx/ES_Designed, Whoosh, Soft Resonant - Epidemic Sound.mp3",
+      "scoreReveal": "audio/sfx/ES_User Interface, Alert, Alert Chime, Bell, Bright, Positive - Epidemic Sound.mp3",
+      "winner": "audio/sfx/ES_User Interface, Misc, Completions, Melodic, Success - Epidemic Sound.mp3"
+    }
+  },
   "verdict": {
     "winnerId": "motorola-moto-g56-5g",
     "summary": "For $50 more, the Moto G56 5G doubles base RAM (8 GB) and storage (256 GB), adds IP68/IP69 durability, stereo speakers, and a 120 Hz screen. The Galaxy A17 5G wins on price ($199), AMOLED display quality, and a 6-year OS update promise.",

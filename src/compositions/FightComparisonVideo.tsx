@@ -8,19 +8,20 @@ import { FightRoundScene } from "./fight/FightRoundScene.js";
 import { FightVerdictScene } from "./fight/FightVerdictScene.js";
 import { JudgesScorecardScene } from "./fight/JudgesScorecardScene.js";
 import {
+  DEFAULT_FIGHT_AUDIO,
   FIGHT_COLORS,
-  FIGHT_ROUNDS,
   FIGHT_TIMELINE,
   FIGHT_TOTAL_FRAMES,
   SHORTS_SAFE_ZONE,
   type FightAudioConfig,
+  buildFightRounds,
 } from "./fight/theme.js";
 
 export type FightComparisonProps = {
   comparison: Comparison;
   productA: Product;
   productB: Product;
-  audio: FightAudioConfig;
+  audio?: FightAudioConfig;
   showSafeZoneGuide?: boolean;
 };
 
@@ -52,95 +53,67 @@ const TopProgressBar: FC = () => {
   );
 };
 
-const SafeZoneGuideOverlay: FC = () => (
-  <AbsoluteFill style={{ pointerEvents: "none" }}>
-    <div
-      style={{
-        position: "absolute",
-        top: 0,
-        left: 0,
-        right: 0,
-        height: SHORTS_SAFE_ZONE.top,
-        backgroundColor: "rgba(239, 68, 68, 0.16)",
-      }}
-    />
-    <div
-      style={{
-        position: "absolute",
-        bottom: 0,
-        left: 0,
-        right: 0,
-        height: SHORTS_SAFE_ZONE.bottom,
-        backgroundColor: "rgba(239, 68, 68, 0.16)",
-      }}
-    />
-    <div
-      style={{
-        position: "absolute",
-        top: SHORTS_SAFE_ZONE.top,
-        bottom: SHORTS_SAFE_ZONE.bottom,
-        right: 0,
-        width: SHORTS_SAFE_ZONE.right,
-        backgroundColor: "rgba(245, 158, 11, 0.16)",
-      }}
-    />
-    <div
-      style={{
-        position: "absolute",
-        top: SHORTS_SAFE_ZONE.top,
-        bottom: SHORTS_SAFE_ZONE.bottom,
-        left: 0,
-        width: SHORTS_SAFE_ZONE.left,
-        backgroundColor: "rgba(245, 158, 11, 0.16)",
-      }}
-    />
-  </AbsoluteFill>
-);
-
 export const FightComparisonVideo: FC<FightComparisonProps> = ({
   comparison,
   productA,
   productB,
-  audio,
-  showSafeZoneGuide = false,
-}) => (
-  <AbsoluteFill style={{ backgroundColor: FIGHT_COLORS.cream }}>
-    <FightAudioLayer audio={audio} />
+  audio = DEFAULT_FIGHT_AUDIO,
+}) => {
+  const rounds = buildFightRounds(comparison, productA, productB);
+  const firstRoundTitle = rounds[0]?.title ?? "Round 1";
 
-    <Sequence from={FIGHT_TIMELINE.intro.from} durationInFrames={FIGHT_TIMELINE.intro.duration}>
-      <FightIntroScene productA={productA} productB={productB} />
-    </Sequence>
+  return (
+    <AbsoluteFill style={{ backgroundColor: FIGHT_COLORS.cream }}>
+      <FightAudioLayer audio={audio} />
 
-    {FIGHT_ROUNDS.map((round, index) => {
-      const start = FIGHT_TIMELINE.roundStarts[index] ?? 75;
-      return (
-        <Sequence key={round.key} from={start} durationInFrames={FIGHT_TIMELINE.roundDuration}>
-          <FightRoundScene
-            round={round}
-            roundIndex={index}
-            productA={productA}
-            productB={productB}
-          />
-        </Sequence>
-      );
-    })}
+      <Sequence from={FIGHT_TIMELINE.intro.from} durationInFrames={FIGHT_TIMELINE.intro.duration}>
+        <FightIntroScene
+          comparison={comparison}
+          productA={productA}
+          productB={productB}
+          roundCount={rounds.length}
+        />
+      </Sequence>
 
-    <Sequence
-      from={FIGHT_TIMELINE.scorecard.from}
-      durationInFrames={FIGHT_TIMELINE.scorecard.duration}
-    >
-      <JudgesScorecardScene productA={productA} productB={productB} />
-    </Sequence>
+      {rounds.map((round, index) => {
+        const start = FIGHT_TIMELINE.roundStarts[index] ?? 75;
+        return (
+          <Sequence key={round.key} from={start} durationInFrames={FIGHT_TIMELINE.roundDuration}>
+            <FightRoundScene
+              round={round}
+              roundIndex={index}
+              rounds={rounds}
+              productA={productA}
+              productB={productB}
+            />
+          </Sequence>
+        );
+      })}
 
-    <Sequence from={FIGHT_TIMELINE.verdict.from} durationInFrames={FIGHT_TIMELINE.verdict.duration}>
-      <FightVerdictScene comparison={comparison} productA={productA} productB={productB} />
-    </Sequence>
+      <Sequence
+        from={FIGHT_TIMELINE.scorecard.from}
+        durationInFrames={FIGHT_TIMELINE.scorecard.duration}
+      >
+        <JudgesScorecardScene productA={productA} productB={productB} />
+      </Sequence>
 
-    <Sequence from={FIGHT_TIMELINE.cta.from} durationInFrames={FIGHT_TIMELINE.cta.duration}>
-      <FightCtaScene productA={productA} productB={productB} />
-    </Sequence>
+      <Sequence
+        from={FIGHT_TIMELINE.verdict.from}
+        durationInFrames={FIGHT_TIMELINE.verdict.duration}
+      >
+        <FightVerdictScene
+          comparison={comparison}
+          productA={productA}
+          productB={productB}
+          rounds={rounds}
+        />
+      </Sequence>
 
-    <TopProgressBar />
-    {showSafeZoneGuide ? <SafeZoneGuideOverlay /> : null}
-  </AbsoluteFill>
-);
+      <Sequence from={FIGHT_TIMELINE.cta.from} durationInFrames={FIGHT_TIMELINE.cta.duration}>
+        <FightCtaScene productA={productA} productB={productB} firstRoundTitle={firstRoundTitle} />
+      </Sequence>
+
+      <TopProgressBar />
+    </AbsoluteFill>
+  );
+};

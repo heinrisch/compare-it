@@ -9,12 +9,21 @@ import {
   useVideoConfig,
 } from "remotion";
 import type { Comparison, Product } from "../../data/schema.js";
-import { FIGHT_COLORS, FIGHT_FONT, SAFE_PADDING, SNAP_SPRING, computeFinalTally } from "./theme.js";
+import {
+  FIGHT_COLORS,
+  FIGHT_FONT,
+  SAFE_PADDING,
+  SNAP_SPRING,
+  type FightRoundConfig,
+  computeFinalTally,
+  resolveCornerPalette,
+} from "./theme.js";
 
 export type FightVerdictSceneProps = {
   comparison: Comparison;
   productA: Product;
   productB: Product;
+  rounds: readonly FightRoundConfig[];
 };
 
 const WinnerImageFrame: FC<{ product: Product }> = ({ product }) => {
@@ -144,17 +153,20 @@ export const FightVerdictScene: FC<FightVerdictSceneProps> = ({
   comparison,
   productA,
   productB,
+  rounds,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const tally = computeFinalTally(productA, productB);
-  const bWins = tally.scoreB >= tally.scoreA;
+  const palette = resolveCornerPalette(productA, productB);
+  const tally = computeFinalTally(productA, productB, rounds);
+  const explicitWinnerId = comparison.verdict.winnerId;
+  const bWins = explicitWinnerId ? explicitWinnerId === productB.id : tally.scoreB >= tally.scoreA;
   const winner = bWins ? productB : productA;
   const runnerUp = bWins ? productA : productB;
-  const winnerAccent = bWins ? FIGHT_COLORS.cornerB : FIGHT_COLORS.cornerA;
-  const winnerSoft = bWins ? FIGHT_COLORS.cornerBSoft : FIGHT_COLORS.cornerASoft;
-  const runnerAccent = bWins ? FIGHT_COLORS.cornerA : FIGHT_COLORS.cornerB;
-  const runnerSoft = bWins ? FIGHT_COLORS.cornerASoft : FIGHT_COLORS.cornerBSoft;
+  const winnerAccent = bWins ? palette.accentB : palette.accentA;
+  const winnerSoft = bWins ? palette.softB : palette.softA;
+  const runnerAccent = bWins ? palette.accentA : palette.accentB;
+  const runnerSoft = bWins ? palette.softA : palette.softB;
   const cardIn = spring({ frame, fps, config: SNAP_SPRING });
   const runnerIn = spring({ frame: frame - 12, fps, config: SNAP_SPRING });
   const tallyText = `${Math.max(tally.scoreA, tally.scoreB)} – ${Math.min(tally.scoreA, tally.scoreB)}`;

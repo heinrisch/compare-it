@@ -1,0 +1,98 @@
+{
+  "id": "apple-airpods-max",
+  "name": "AirPods Max",
+  "brand": "Apple",
+  "category": "headphones",
+  "tier": "flagship",
+  "releaseDate": "2024-09",
+  "priceUsd": 549,
+  "tagline": "Aluminum build, 40 mm drivers, lossless USB-C audio, and seamless Apple switching.",
+  "accentColor": "#2563eb",
+  "images": [
+    {
+      "id": "hero",
+      "path": "images/products/apple-airpods-max/hero.png",
+      "role": "hero",
+      "alt": "Apple AirPods Max over-ear headphones in Blue showing side and earcup views",
+      "sourceUrl": "https://www.apple.com/airpods-max/",
+      "attribution": "Apple Official Store Asset"
+    }
+  ],
+  "specs": {
+    "batteryHoursAnc": {
+      "label": "Battery (ANC On)",
+      "value": 20,
+      "displayValue": "20 hrs",
+      "unit": "hrs",
+      "higherIsBetter": true
+    },
+    "weightGrams": {
+      "label": "Weight",
+      "value": 386,
+      "displayValue": "386 g",
+      "unit": "g",
+      "higherIsBetter": false
+    },
+    "fastChargePlaybackHrs": {
+      "label": "Quick Charge Gain",
+      "value": 1.5,
+      "displayValue": "1.5 hrs / 5 min",
+      "unit": "hrs",
+      "higherIsBetter": true
+    },
+    "driverSizeMm": {
+      "label": "Driver Size",
+      "value": 40,
+      "displayValue": "40 mm",
+      "unit": "mm",
+      "higherIsBetter": true
+    },
+    "bluetoothMultipoint": {
+      "label": "Multipoint Devices",
+      "value": 2,
+      "displayValue": "Apple ID Auto",
+      "unit": "dev",
+      "higherIsBetter": true
+    }
+  },
+  "reviews": {
+    "sources": [
+      {
+        "publication": "What Hi-Fi?",
+        "score": 5.0,
+        "maxScore": 5,
+        "normalizedScore": 100,
+        "quote": "Superb sound, cinematic spatial audio, and unmatched build quality."
+      },
+      {
+        "publication": "PCMag",
+        "score": 4.5,
+        "maxScore": 5,
+        "normalizedScore": 90,
+        "quote": "Outstanding ANC and transparency, now with USB-C lossless audio."
+      },
+      {
+        "publication": "SoundGuys",
+        "score": 8.0,
+        "maxScore": 10,
+        "normalizedScore": 80,
+        "quote": "Class-leading noise canceling held back by weight and Apple lock-in."
+      }
+    ],
+    "averageScore": 90,
+    "tldr": {
+      "summary": "Luxury aluminum over-ears with 40 mm drivers and effortless Apple ecosystem magic—offset by a heavy 386 g frame, 20-hour battery, and $549 price.",
+      "pros": [
+        "Premium aluminum build and peerless Transparency Mode",
+        "Large 40 mm dynamic drivers with USB-C lossless",
+        "Instant switching across iPhone, iPad, and Mac"
+      ],
+      "cons": [
+        "Heavy at 386 g for long flights",
+        "20-hour battery trails Sony's 30 hours",
+        "$100 pricier and doesn't fold flat"
+      ],
+      "bestFor": "Dedicated Apple ecosystem users who prioritize build quality and Transparency Mode."
+    }
+  }
+}

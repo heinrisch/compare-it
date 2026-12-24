@@ -1,0 +1,33 @@
+{
+  "id": "nothing-phone-3a-vs-pixel-10a",
+  "title": "Nothing Phone (3a) vs Pixel 10a",
+  "subtitle": "Best Value Android Under $500",
+  "category": "smartphones",
+  "tier": "budget",
+  "productIds": ["nothing-phone-3a", "google-pixel-10a"],
+  "featuredMetrics": [
+    "wiredChargingW",
+    "displaySizeInches",
+    "osUpdateYears",
+    "weightGrams",
+    "batteryMah",
+    "refreshRateHz"
+  ],
+  "formats": ["short-vertical", "long-horizontal"],
+  "audio": {
+    "musicTrack": "audio/music/ES_Theories - Out To The World.mp3",
+    "sfx": {
+      "transition": "audio/sfx/ES_Designed, Whoosh, Soft Resonant - Epidemic Sound.mp3",
+      "scoreReveal": "audio/sfx/ES_User Interface, Alert, Alert Chime, Bell, Bright, Positive - Epidemic Sound.mp3",
+      "winner": "audio/sfx/ES_User Interface, Misc, Completions, Melodic, Success - Epidemic Sound.mp3"
+    }
+  },
+  "verdict": {
+    "winnerId": "google-pixel-10a",
+    "summary": "The Pixel 10a edges ahead with 7 years of OS updates, IP68 protection, and a lighter 184 g body—while the Nothing Phone (3a) saves you $120 with standout design and faster 50 W charging.",
+    "highlights": {
+      "nothing-phone-3a": "$120 cheaper, 50 W fast charging, Glyph design, and 6.77\" screen",
+      "google-pixel-10a": "7-year updates, IP68 rating, compact 184 g size, and Pixel cameras"
+    }
+  }
+}

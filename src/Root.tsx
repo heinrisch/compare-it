@@ -1,49 +1,18 @@
 import type { FC } from "react";
 import { Composition } from "remotion";
-import flagshipComparisonJson from "../data/comparisons/iphone-18-pro-max-vs-galaxy-s26-ultra.json" with { type: "json" };
-import iphoneJson from "../data/products/apple-iphone-18-pro-max.json" with { type: "json" };
-import s26UltraJson from "../data/products/samsung-galaxy-s26-ultra.json" with { type: "json" };
 import {
   ComparisonPlaceholder,
   type ComparisonPlaceholderProps,
 } from "./compositions/ComparisonPlaceholder.js";
-import {
-  FightComparisonVideo,
-  type FightComparisonProps,
-} from "./compositions/FightComparisonVideo.js";
-import { FIGHT_FPS, FIGHT_TOTAL_FRAMES } from "./compositions/fight/theme.js";
-import {
-  ShortComparisonVideo,
-  type ShortComparisonProps,
-} from "./compositions/ShortComparisonVideo.js";
+import { FightComparisonVideo } from "./compositions/FightComparisonVideo.js";
+import { DEFAULT_FIGHT_AUDIO, FIGHT_FPS, FIGHT_TOTAL_FRAMES } from "./compositions/fight/theme.js";
+import { ShortComparisonVideo } from "./compositions/ShortComparisonVideo.js";
 import { FPS, TOTAL_FRAMES } from "./compositions/short/theme.js";
-import { ComparisonSchema, ProductSchema } from "./data/schema.js";
-
-const flagshipComparison = ComparisonSchema.parse(flagshipComparisonJson);
-const iphone18ProMax = ProductSchema.parse(iphoneJson);
-const galaxyS26Ultra = ProductSchema.parse(s26UltraJson);
+import { FLAGSHIP_MATCHUP, NEW_MATCHUPS } from "./data/catalog.js";
 
 export const RemotionRoot: FC = () => {
-  const shortProps: ShortComparisonProps = {
-    comparison: flagshipComparison,
-    productA: iphone18ProMax,
-    productB: galaxyS26Ultra,
-  };
-  const fightProps: FightComparisonProps = {
-    comparison: flagshipComparison,
-    productA: iphone18ProMax,
-    productB: galaxyS26Ultra,
-    audio: {
-      musicTrack: "audio/music/ES_Off Duty - Velee.mp3",
-      bellSfx:
-        "audio/sfx/ES_User Interface, Misc, Completions, Melodic, Success - Epidemic Sound.mp3",
-      swooshSfx: "audio/sfx/ES_Designed, Whoosh, Soft Resonant - Epidemic Sound.mp3",
-      impactSfx:
-        "audio/sfx/ES_User Interface, Alert, Alert Chime, Bell, Bright, Positive - Epidemic Sound.mp3",
-    },
-  };
   const longProps: ComparisonPlaceholderProps = {
-    comparison: flagshipComparison,
+    comparison: FLAGSHIP_MATCHUP.comparison,
   };
 
   return (
@@ -55,7 +24,11 @@ export const RemotionRoot: FC = () => {
         fps={FPS}
         width={1080}
         height={1920}
-        defaultProps={shortProps}
+        defaultProps={{
+          comparison: FLAGSHIP_MATCHUP.comparison,
+          productA: FLAGSHIP_MATCHUP.productA,
+          productB: FLAGSHIP_MATCHUP.productB,
+        }}
       />
       <Composition
         id="ComparisonFightShort"
@@ -64,8 +37,46 @@ export const RemotionRoot: FC = () => {
         fps={FIGHT_FPS}
         width={1080}
         height={1920}
-        defaultProps={fightProps}
+        defaultProps={{
+          comparison: FLAGSHIP_MATCHUP.comparison,
+          productA: FLAGSHIP_MATCHUP.productA,
+          productB: FLAGSHIP_MATCHUP.productB,
+          audio: DEFAULT_FIGHT_AUDIO,
+        }}
       />
+      {NEW_MATCHUPS.map((matchup) => (
+        <Composition
+          key={`${matchup.id}-modern`}
+          id={`${matchup.id}-modern`}
+          component={FightComparisonVideo}
+          durationInFrames={FIGHT_TOTAL_FRAMES}
+          fps={FIGHT_FPS}
+          width={1080}
+          height={1920}
+          defaultProps={{
+            comparison: matchup.comparison,
+            productA: matchup.productA,
+            productB: matchup.productB,
+            audio: DEFAULT_FIGHT_AUDIO,
+          }}
+        />
+      ))}
+      {NEW_MATCHUPS.map((matchup) => (
+        <Composition
+          key={`${matchup.id}-editorial`}
+          id={`${matchup.id}-editorial`}
+          component={ShortComparisonVideo}
+          durationInFrames={TOTAL_FRAMES}
+          fps={FPS}
+          width={1080}
+          height={1920}
+          defaultProps={{
+            comparison: matchup.comparison,
+            productA: matchup.productA,
+            productB: matchup.productB,
+          }}
+        />
+      ))}
       <Composition
         id="ComparisonLongHorizontal"
         component={ComparisonPlaceholder}

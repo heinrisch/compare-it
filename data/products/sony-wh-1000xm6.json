@@ -1,0 +1,91 @@
+{
+  "id": "sony-wh-1000xm6",
+  "name": "WH-1000XM6",
+  "brand": "Sony",
+  "category": "headphones",
+  "tier": "flagship",
+  "releaseDate": "2025-05",
+  "priceUsd": 449,
+  "tagline": "30-hour battery, folding hinge returns, QN3 ANC, and featherlight 254 g fit.",
+  "accentColor": "#334155",
+  "images": [
+    {
+      "id": "hero",
+      "path": "images/products/sony-wh-1000xm6/hero.png",
+      "role": "hero",
+      "alt": "Sony WH-1000XM6 wireless noise-canceling headphones in Platinum Silver",
+      "sourceUrl": "https://www.sony.co.uk/headphones/products/wh-1000xm6",
+      "attribution": "Sony Official Global Press Asset"
+    }
+  ],
+  "specs": {
+    "batteryHoursAnc": {
+      "label": "Battery (ANC On)",
+      "value": 30,
+      "displayValue": "30 hrs",
+      "unit": "hrs",
+      "higherIsBetter": true
+    },
+    "weightGrams": {
+      "label": "Weight",
+      "value": 254,
+      "displayValue": "254 g",
+      "unit": "g",
+      "higherIsBetter": false
+    },
+    "fastChargePlaybackHrs": {
+      "label": "Quick Charge Gain",
+      "value": 3,
+      "displayValue": "3 hrs / 3 min",
+      "unit": "hrs",
+      "higherIsBetter": true
+    },
+    "driverSizeMm": {
+      "label": "Driver Size",
+      "value": 30,
+      "displayValue": "30 mm",
+      "unit": "mm",
+      "higherIsBetter": true
+    },
+    "bluetoothMultipoint": {
+      "label": "Multipoint Devices",
+      "value": 2,
+      "displayValue": "2 devices",
+      "unit": "dev",
+      "higherIsBetter": true
+    }
+  },
+  "reviews": {
+    "sources": [
+      {
+        "publication": "What Hi-Fi?",
+        "score": 5.0,
+        "maxScore": 5,
+        "normalizedScore": 100,
+        "quote": "The most detailed, dynamic, precise and open wireless Sony flagship yet."
+      },
+      {
+        "publication": "SoundGuys",
+        "score": 8.3,
+        "maxScore": 10,
+        "normalizedScore": 83,
+        "quote": "Excellent ANC, strong battery life, and welcome return of the folding hinge."
+      }
+    ],
+    "averageScore": 92,
+    "tldr": {
+      "summary": "Sony's best travel headphones yet: 30-hour battery, 132 g lighter than AirPods Max, folding hinge restored, and $100 cheaper.",
+      "pros": [
+        "30-hour ANC battery life and rapid 3-min charge",
+        "132 g lighter than AirPods Max (254 g vs. 386 g)",
+        "Folding design with LDAC and LC3 codecs"
+      ],
+      "cons": [
+        "No aptX HD codec support",
+        "Carrying case remains bulky",
+        "No USB-C digital audio mode"
+      ],
+      "bestFor": "Frequent travelers and Android/multi-device listeners who want all-day comfort."
+    }
+  }
+}

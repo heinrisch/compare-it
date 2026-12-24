@@ -1,7 +1,13 @@
 import type { FC } from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Product } from "../../data/schema.js";
-import { FIGHT_COLORS, FIGHT_FONT, SAFE_PADDING, SNAP_SPRING } from "./theme.js";
+import {
+  FIGHT_COLORS,
+  FIGHT_FONT,
+  SAFE_PADDING,
+  SNAP_SPRING,
+  resolveCornerPalette,
+} from "./theme.js";
 
 export type JudgesScorecardSceneProps = {
   productA: Product;
@@ -131,10 +137,11 @@ const DecisionBanner: FC<{ winnerName: string; winnerColor: string; progress: nu
 export const JudgesScorecardScene: FC<JudgesScorecardSceneProps> = ({ productA, productB }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const palette = resolveCornerPalette(productA, productB);
   const decisionIn = spring({ frame: frame - 42, fps, config: SNAP_SPRING });
   const bLeads = productB.reviews.averageScore >= productA.reviews.averageScore;
   const winnerName = bLeads ? productB.name : productA.name;
-  const winnerColor = bLeads ? FIGHT_COLORS.cornerB : FIGHT_COLORS.cornerA;
+  const winnerColor = bLeads ? palette.accentB : palette.accentA;
 
   return (
     <AbsoluteFill
@@ -175,9 +182,9 @@ export const JudgesScorecardScene: FC<JudgesScorecardSceneProps> = ({ productA, 
 
       <div style={{ display: "flex", gap: 22, alignItems: "stretch" }}>
         <OutletTable
-          title="Apple"
-          accent={FIGHT_COLORS.cornerA}
-          softBg={FIGHT_COLORS.cornerASoft}
+          title={productA.brand}
+          accent={palette.accentA}
+          softBg={palette.softA}
           sources={productA.reviews.sources}
           average={productA.reviews.averageScore}
           frame={frame}
@@ -185,9 +192,9 @@ export const JudgesScorecardScene: FC<JudgesScorecardSceneProps> = ({ productA, 
           startDelay={2}
         />
         <OutletTable
-          title="Samsung"
-          accent={FIGHT_COLORS.cornerB}
-          softBg={FIGHT_COLORS.cornerBSoft}
+          title={productB.brand}
+          accent={palette.accentB}
+          softBg={palette.softB}
           sources={productB.reviews.sources}
           average={productB.reviews.averageScore}
           frame={frame}

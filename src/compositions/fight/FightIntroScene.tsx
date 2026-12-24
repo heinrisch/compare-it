@@ -8,12 +8,21 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import type { Product } from "../../data/schema.js";
-import { FIGHT_COLORS, FIGHT_FONT, SAFE_PADDING, SNAP_SPRING } from "./theme.js";
+import type { Comparison, Product } from "../../data/schema.js";
+import {
+  FIGHT_COLORS,
+  FIGHT_FONT,
+  SAFE_PADDING,
+  SNAP_SPRING,
+  buildHookHeadline,
+  resolveCornerPalette,
+} from "./theme.js";
 
 export type FightIntroSceneProps = {
+  comparison: Comparison;
   productA: Product;
   productB: Product;
+  roundCount: number;
 };
 
 type FighterCardProps = {
@@ -140,12 +149,52 @@ const VsBadge: FC<{ progress: number }> = ({ progress }) => (
   </div>
 );
 
-export const FightIntroScene: FC<FightIntroSceneProps> = ({ productA, productB }) => {
+const IntroHeader: FC<{ priceLabel: string; hook: string }> = ({ priceLabel, hook }) => (
+  <div style={{ textAlign: "center" }}>
+    <div
+      style={{
+        display: "inline-block",
+        padding: "8px 18px",
+        borderRadius: 999,
+        backgroundColor: FIGHT_COLORS.goldSoft,
+        color: FIGHT_COLORS.gold,
+        fontSize: 18,
+        fontWeight: 800,
+        letterSpacing: "0.08em",
+        textTransform: "uppercase",
+      }}
+    >
+      {priceLabel}
+    </div>
+    <div
+      style={{
+        fontSize: 50,
+        fontWeight: 800,
+        color: FIGHT_COLORS.ink,
+        letterSpacing: "-0.03em",
+        lineHeight: 1.08,
+        marginTop: 14,
+      }}
+    >
+      {hook}
+    </div>
+  </div>
+);
+
+export const FightIntroScene: FC<FightIntroSceneProps> = ({
+  comparison,
+  productA,
+  productB,
+  roundCount,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const slideA = spring({ frame, fps, config: SNAP_SPRING });
   const slideB = spring({ frame, fps, config: SNAP_SPRING });
   const vsScale = spring({ frame: frame - 8, fps, config: SNAP_SPRING });
+  const palette = resolveCornerPalette(productA, productB);
+  const priceLabel = `$${productA.priceUsd.toLocaleString("en-US")} vs $${productB.priceUsd.toLocaleString("en-US")} · ${roundCount} Rounds`;
+  const hook = buildHookHeadline(productA, productB, comparison.tier);
 
   return (
     <AbsoluteFill
@@ -157,35 +206,7 @@ export const FightIntroScene: FC<FightIntroSceneProps> = ({ productA, productB }
         gap: 24,
       }}
     >
-      <div style={{ textAlign: "center" }}>
-        <div
-          style={{
-            display: "inline-block",
-            padding: "8px 18px",
-            borderRadius: 999,
-            backgroundColor: FIGHT_COLORS.goldSoft,
-            color: FIGHT_COLORS.gold,
-            fontSize: 18,
-            fontWeight: 800,
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
-          }}
-        >
-          $1,299 vs $1,199 · 5 Rounds
-        </div>
-        <div
-          style={{
-            fontSize: 50,
-            fontWeight: 800,
-            color: FIGHT_COLORS.ink,
-            letterSpacing: "-0.03em",
-            lineHeight: 1.08,
-            marginTop: 14,
-          }}
-        >
-          Is the $100 cheaper flagship actually better?
-        </div>
-      </div>
+      <IntroHeader priceLabel={priceLabel} hook={hook} />
 
       <div
         style={{
@@ -198,19 +219,19 @@ export const FightIntroScene: FC<FightIntroSceneProps> = ({ productA, productB }
       >
         <FighterCard
           product={productA}
-          cornerLabel="Apple · Red"
-          accent={FIGHT_COLORS.cornerA}
-          softBg={FIGHT_COLORS.cornerASoft}
+          cornerLabel={productA.brand}
+          accent={palette.accentA}
+          softBg={palette.softA}
           slideX={interpolate(slideA, [0, 1], [-24, 0])}
-          imageScale={1.04}
+          imageScale={1.02}
         />
         <FighterCard
           product={productB}
-          cornerLabel="Samsung · Blue"
-          accent={FIGHT_COLORS.cornerB}
-          softBg={FIGHT_COLORS.cornerBSoft}
+          cornerLabel={productB.brand}
+          accent={palette.accentB}
+          softBg={palette.softB}
           slideX={interpolate(slideB, [0, 1], [24, 0])}
-          imageScale={1.24}
+          imageScale={1.08}
         />
         <VsBadge progress={vsScale} />
       </div>

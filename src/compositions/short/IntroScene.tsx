@@ -9,6 +9,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import type { Comparison, Product } from "../../data/schema.js";
+import { buildHookHeadline } from "../fight/theme.js";
 import { COLORS, FONT_FAMILY, SAFE_PADDING, SPRING_CONFIG, formatPrice } from "./theme.js";
 
 export type IntroSceneProps = {
@@ -52,7 +53,7 @@ const ProductHeroCard: FC<{ product: Product; translateY: number }> = ({ product
               width: "100%",
               height: "100%",
               objectFit: "contain",
-              transform: product.brand === "Samsung" ? "scale(1.22)" : "scale(1.02)",
+              transform: "scale(1.04)",
             }}
           />
         ) : null}
@@ -100,6 +101,8 @@ export const IntroScene: FC<IntroSceneProps> = ({ comparison, productA, productB
     [0, 1],
     [18, 0],
   );
+  const priceContrast = `${formatPrice(productA.priceUsd)} vs ${formatPrice(productB.priceUsd)}`;
+  const hook = buildHookHeadline(productA, productB, comparison.tier);
 
   return (
     <AbsoluteFill
@@ -125,7 +128,7 @@ export const IntroScene: FC<IntroSceneProps> = ({ comparison, productA, productB
             textTransform: "uppercase",
           }}
         >
-          $1,299 vs $1,199 · {comparison.subtitle}
+          {priceContrast} · {comparison.subtitle}
         </div>
         <div
           style={{
@@ -137,7 +140,7 @@ export const IntroScene: FC<IntroSceneProps> = ({ comparison, productA, productB
             marginTop: 20,
           }}
         >
-          Is the $100 cheaper flagship actually better?
+          {hook}
         </div>
         <div style={{ fontSize: 24, color: COLORS.muted, marginTop: 12, lineHeight: 1.35 }}>
           Specs, real press scores &amp; verdict in 28 seconds.

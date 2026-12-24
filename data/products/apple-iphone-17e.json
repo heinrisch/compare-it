@@ -1,0 +1,125 @@
+{
+  "id": "apple-iphone-17e",
+  "name": "iPhone 17e",
+  "brand": "Apple",
+  "category": "smartphones",
+  "tier": "midrange",
+  "releaseDate": "2026-03",
+  "priceUsd": 599,
+  "tagline": "Flagship A19 silicon, 256 GB base storage, and MagSafe in Apple's lightest body.",
+  "accentColor": "#be185d",
+  "images": [
+    {
+      "id": "hero",
+      "path": "images/products/apple-iphone-17e/hero.jpg",
+      "role": "hero",
+      "alt": "Apple iPhone 17e front display in Soft Pink finish",
+      "sourceUrl": "https://www.apple.com/newsroom/2026/03/apple-introduces-iphone-17e/",
+      "attribution": "Apple Newsroom (Press Release, March 2026)"
+    }
+  ],
+  "specs": {
+    "displaySizeInches": {
+      "label": "Display Size",
+      "value": 6.1,
+      "displayValue": "6.1\"",
+      "unit": "in"
+    },
+    "refreshRateHz": {
+      "label": "Refresh Rate",
+      "value": 60,
+      "displayValue": "60 Hz",
+      "unit": "Hz",
+      "higherIsBetter": true
+    },
+    "peakBrightnessNits": {
+      "label": "Peak Brightness",
+      "value": 1200,
+      "displayValue": "1,200 nits",
+      "unit": "nits",
+      "higherIsBetter": true
+    },
+    "ramGb": {
+      "label": "RAM",
+      "value": 8,
+      "displayValue": "8 GB",
+      "unit": "GB",
+      "higherIsBetter": true
+    },
+    "storageBaseGb": {
+      "label": "Base Storage",
+      "value": 256,
+      "displayValue": "256 GB",
+      "unit": "GB",
+      "higherIsBetter": true
+    },
+    "mainCameraMp": {
+      "label": "Main Camera",
+      "value": 48,
+      "displayValue": "48 MP Fusion",
+      "unit": "MP",
+      "higherIsBetter": true
+    },
+    "batteryMah": {
+      "label": "Battery",
+      "value": 4005,
+      "displayValue": "4,005 mAh",
+      "unit": "mAh",
+      "higherIsBetter": true
+    },
+    "wiredChargingW": {
+      "label": "Wired Charging",
+      "value": 25,
+      "displayValue": "25 W",
+      "unit": "W",
+      "higherIsBetter": true
+    },
+    "weightGrams": {
+      "label": "Weight",
+      "value": 169,
+      "displayValue": "169 g",
+      "unit": "g",
+      "higherIsBetter": false
+    },
+    "osUpdateYears": {
+      "label": "OS Updates",
+      "value": 7,
+      "displayValue": "7 yrs",
+      "unit": "yrs",
+      "higherIsBetter": true
+    }
+  },
+  "reviews": {
+    "sources": [
+      {
+        "publication": "Notebookcheck",
+        "score": 80,
+        "maxScore": 100,
+        "normalizedScore": 80,
+        "quote": "Flagship A19 performance and double the base storage in a featherlight chassis."
+      },
+      {
+        "publication": "Tom's Guide",
+        "score": 4.0,
+        "maxScore": 5,
+        "normalizedScore": 80,
+        "quote": "Adding native MagSafe fixes the biggest compromise of Apple's budget lineup."
+      }
+    ],
+    "averageScore": 80,
+    "tldr": {
+      "summary": "A compact, featherlight iPhone with flagship A19 speed, 256 GB base storage, and MagSafe—held back mainly by a 60 Hz display and single rear camera.",
+      "pros": [
+        "Flagship A19 chip and generous 256 GB base storage",
+        "Featherlight 169 g build with native MagSafe",
+        "Long iOS update lifespan and strong efficiency"
+      ],
+      "cons": [
+        "Still stuck at a 60 Hz refresh rate",
+        "Single rear camera (no ultrawide)",
+        "$100 pricier than the Pixel 10a"
+      ],
+      "bestFor": "iOS upgraders who want compact size, MagSafe, and fast A19 performance without paying $800+."
+    }
+  }
+}
