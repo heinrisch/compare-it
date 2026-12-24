@@ -1,0 +1,43 @@
+{
+  "name": "compare-it",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Data-driven product comparison videos (short vertical and long horizontal) rendered with Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "validate:data": "tsx scripts/validate-data.ts",
+    "render:flagship-short": "remotion render ComparisonShortVertical out/iphone-18-pro-max-vs-galaxy-s26-ultra-short.mp4",
+    "render:flagship-fight": "remotion render ComparisonFightShort out/iphone-18-pro-max-vs-galaxy-s26-ultra-fight.mp4",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test:coverage && npm run validate:data"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.551",
+    "@remotion/media": "^4.0.551",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.551",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

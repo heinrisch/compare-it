@@ -1,0 +1,35 @@
+{
+  "id": "iphone-18-pro-max-vs-galaxy-s26-ultra",
+  "title": "iPhone 18 Pro Max vs Galaxy S26 Ultra",
+  "subtitle": "2026 Flagship Showdown",
+  "category": "smartphones",
+  "tier": "flagship",
+  "productIds": ["apple-iphone-18-pro-max", "samsung-galaxy-s26-ultra"],
+  "featuredMetrics": [
+    "batteryMah",
+    "peakBrightnessNits",
+    "mainCameraMp",
+    "weightGrams",
+    "wiredChargingW",
+    "ramGb",
+    "storageBaseGb",
+    "osUpdateYears"
+  ],
+  "formats": ["short-vertical", "long-horizontal"],
+  "audio": {
+    "musicTrack": "audio/music/ES_Theories - Out To The World.mp3",
+    "sfx": {
+      "transition": "audio/sfx/ES_Designed, Whoosh, Soft Resonant - Epidemic Sound.mp3",
+      "scoreReveal": "audio/sfx/ES_User Interface, Alert, Alert Chime, Bell, Bright, Positive - Epidemic Sound.mp3",
+      "winner": "audio/sfx/ES_User Interface, Misc, Completions, Melodic, Success - Epidemic Sound.mp3"
+    }
+  },
+  "verdict": {
+    "winnerId": "samsung-galaxy-s26-ultra",
+    "summary": "Samsung edges ahead by $100 with a lighter 214 g build, integrated S Pen, 200 MP quad camera, and hardware Privacy Display—while Apple dominates battery capacity (5,567 mAh), peak brightness (3,000 nits), and A20 Pro sustained performance.",
+    "highlights": {
+      "apple-iphone-18-pro-max": "Best battery life, brightest display, and A20 Pro efficiency",
+      "samsung-galaxy-s26-ultra": "Lighter ergonomics, lower price, S Pen, and Privacy Display"
+    }
+  }
+}

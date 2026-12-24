@@ -1,0 +1,144 @@
+{
+  "id": "samsung-galaxy-s26-ultra",
+  "name": "Galaxy S26 Ultra",
+  "brand": "Samsung",
+  "category": "smartphones",
+  "tier": "flagship",
+  "releaseDate": "2026-03",
+  "priceUsd": 1199,
+  "tagline": "Lighter build, integrated S Pen, 200 MP camera, and hardware Privacy Display.",
+  "accentColor": "#2563eb",
+  "images": [
+    {
+      "id": "hero",
+      "path": "images/products/samsung-galaxy-s26-ultra/hero.png",
+      "role": "hero",
+      "alt": "Samsung Galaxy S26 Ultra in White with S Pen showing front display and quad rear cameras",
+      "sourceUrl": "https://www.samsung.com/",
+      "attribution": "Samsung Official Product Gallery"
+    }
+  ],
+  "specs": {
+    "displaySizeInches": {
+      "label": "Display Size",
+      "value": 6.9,
+      "displayValue": "6.9\"",
+      "unit": "in"
+    },
+    "refreshRateHz": {
+      "label": "Refresh Rate",
+      "value": 120,
+      "displayValue": "120 Hz",
+      "unit": "Hz",
+      "higherIsBetter": true
+    },
+    "peakBrightnessNits": {
+      "label": "Peak Brightness",
+      "value": 2600,
+      "displayValue": "2,600 nits",
+      "unit": "nits",
+      "higherIsBetter": true
+    },
+    "ramGb": {
+      "label": "RAM",
+      "value": 12,
+      "displayValue": "12 GB",
+      "unit": "GB",
+      "higherIsBetter": true
+    },
+    "storageBaseGb": {
+      "label": "Base Storage",
+      "value": 256,
+      "displayValue": "256 GB",
+      "unit": "GB",
+      "higherIsBetter": true
+    },
+    "mainCameraMp": {
+      "label": "Main Camera",
+      "value": 200,
+      "displayValue": "200 MP (f/1.4)",
+      "unit": "MP",
+      "higherIsBetter": true
+    },
+    "batteryMah": {
+      "label": "Battery",
+      "value": 5000,
+      "displayValue": "5,000 mAh",
+      "unit": "mAh",
+      "higherIsBetter": true
+    },
+    "wiredChargingW": {
+      "label": "Wired Charging",
+      "value": 60,
+      "displayValue": "60 W",
+      "unit": "W",
+      "higherIsBetter": true
+    },
+    "weightGrams": {
+      "label": "Weight",
+      "value": 214,
+      "displayValue": "214 g",
+      "unit": "g",
+      "higherIsBetter": false
+    },
+    "osUpdateYears": {
+      "label": "OS Updates",
+      "value": 7,
+      "displayValue": "7 yrs",
+      "unit": "yrs",
+      "higherIsBetter": true
+    },
+    "waterResistance": {
+      "label": "Water Resistance",
+      "value": "IP68",
+      "displayValue": "IP68"
+    }
+  },
+  "reviews": {
+    "sources": [
+      {
+        "publication": "Notebookcheck",
+        "score": 90,
+        "maxScore": 100,
+        "normalizedScore": 90,
+        "quote": "Very Good — robust performance, versatile cameras, and innovative hardware Privacy Display."
+      },
+      {
+        "publication": "Andro-News",
+        "score": 9.2,
+        "maxScore": 10,
+        "normalizedScore": 92,
+        "quote": "Faster 60W charging, cooler aluminum frame, and strong video upgrades."
+      },
+      {
+        "publication": "PhoneArena",
+        "score": 8.1,
+        "maxScore": 10,
+        "normalizedScore": 81,
+        "quote": "Sleeker, lighter build and useful privacy screen, though battery capacity stayed flat."
+      },
+      {
+        "publication": "NanoReview",
+        "score": 91,
+        "maxScore": 100,
+        "normalizedScore": 91,
+        "quote": "Top-tier Snapdragon 8 Elite Gen 5 performance and gaming efficiency."
+      }
+    ],
+    "averageScore": 89,
+    "tldr": {
+      "summary": "Samsung's most refined Ultra yet: 35 g lighter than the iPhone 18 Pro Max, backed by an integrated S Pen, 200 MP quad camera, and a standout hardware Privacy Display.",
+      "pros": [
+        "35 g lighter than iPhone 18 Pro Max (214 g vs. 249 g)",
+        "Innovative hardware Privacy Display and built-in S Pen",
+        "Versatile 200 MP quad camera with 5x periscope zoom"
+      ],
+      "cons": [
+        "Battery capacity remains 5,000 mAh",
+        "Lower-frequency PWM dimming on the display",
+        "Modest year-over-year leap from S25 Ultra"
+      ],
+      "bestFor": "Productivity power users who want S Pen versatility, strong optical zoom, and lighter ergonomics."
+    }
+  }
+}

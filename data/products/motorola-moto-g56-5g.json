@@ -1,0 +1,130 @@
+{
+  "id": "motorola-moto-g56-5g",
+  "name": "Moto G56 5G",
+  "brand": "Motorola",
+  "category": "smartphones",
+  "tier": "budget",
+  "releaseDate": "2025-06",
+  "priceUsd": 250,
+  "tagline": "IP68/IP69 durability, 120 Hz screen, 8 GB RAM, and 256 GB storage on a budget.",
+  "accentColor": "#5f7577",
+  "images": [
+    {
+      "id": "hero",
+      "path": "images/products/motorola-moto-g56-5g/hero.png",
+      "role": "hero",
+      "alt": "Motorola Moto G56 5G in Pantone Gray Mist showing rear cameras and front display",
+      "sourceUrl": "https://www.motorola.com/",
+      "attribution": "Motorola / Lenovo Official Product Asset"
+    }
+  ],
+  "specs": {
+    "displaySizeInches": {
+      "label": "Display Size",
+      "value": 6.72,
+      "displayValue": "6.72\"",
+      "unit": "in"
+    },
+    "refreshRateHz": {
+      "label": "Refresh Rate",
+      "value": 120,
+      "displayValue": "120 Hz",
+      "unit": "Hz",
+      "higherIsBetter": true
+    },
+    "peakBrightnessNits": {
+      "label": "Peak Brightness",
+      "value": 1000,
+      "displayValue": "1,000 nits",
+      "unit": "nits",
+      "higherIsBetter": true
+    },
+    "ramGb": {
+      "label": "RAM",
+      "value": 8,
+      "displayValue": "8 GB",
+      "unit": "GB",
+      "higherIsBetter": true
+    },
+    "storageBaseGb": {
+      "label": "Base Storage",
+      "value": 256,
+      "displayValue": "256 GB",
+      "unit": "GB",
+      "higherIsBetter": true
+    },
+    "mainCameraMp": {
+      "label": "Main Camera",
+      "value": 50,
+      "displayValue": "50 MP (LYTIA 600)",
+      "unit": "MP",
+      "higherIsBetter": true
+    },
+    "batteryMah": {
+      "label": "Battery",
+      "value": 5200,
+      "displayValue": "5,200 mAh",
+      "unit": "mAh",
+      "higherIsBetter": true
+    },
+    "wiredChargingW": {
+      "label": "Wired Charging",
+      "value": 30,
+      "displayValue": "30 W",
+      "unit": "W",
+      "higherIsBetter": true
+    },
+    "weightGrams": {
+      "label": "Weight",
+      "value": 200,
+      "displayValue": "200 g",
+      "unit": "g",
+      "higherIsBetter": false
+    },
+    "osUpdateYears": {
+      "label": "OS Updates",
+      "value": 2,
+      "displayValue": "2 yrs",
+      "unit": "yrs",
+      "higherIsBetter": true
+    },
+    "waterResistance": {
+      "label": "Water Resistance",
+      "value": "IP68/IP69",
+      "displayValue": "IP68/IP69"
+    }
+  },
+  "reviews": {
+    "sources": [
+      {
+        "publication": "Expert Reviews",
+        "score": 4.0,
+        "maxScore": 5,
+        "normalizedScore": 80,
+        "quote": "Exceptional IP69 durability, bright 120 Hz display, and Dolby Atmos stereo speakers."
+      },
+      {
+        "publication": "Tech Advisor",
+        "score": 79,
+        "maxScore": 100,
+        "normalizedScore": 79,
+        "quote": "A solid, stylish budget buy with great battery life, headphone jack, and microSD slot."
+      }
+    ],
+    "averageScore": 80,
+    "tldr": {
+      "summary": "A tough, feature-packed budget phone with IP68/IP69 protection, double the base RAM and storage of typical rivals, and a smooth 120 Hz screen—offset by a short 2-year OS update window.",
+      "pros": [
+        "Rare IP68/IP69 water resistance and MIL-STD-810H durability",
+        "Generous 8 GB RAM and 256 GB base storage plus microSD",
+        "3.5mm headphone jack, stereo speakers, and 5,200 mAh battery"
+      ],
+      "cons": [
+        "Only 2 years of OS upgrades",
+        "IPS LCD panel instead of AMOLED",
+        "Average low-light camera quality"
+      ],
+      "bestFor": "Buyers who prioritize durability, storage headroom, battery life, and classic hardware ports."
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "id": "apple-iphone-18-pro-max",
+  "name": "iPhone 18 Pro Max",
+  "brand": "Apple",
+  "category": "smartphones",
+  "tier": "flagship",
+  "releaseDate": "2026-09-18",
+  "priceUsd": 1299,
+  "tagline": "A20 Pro silicon, variable-aperture camera, and Apple's longest battery life yet.",
+  "accentColor": "#7c3242",
+  "images": [
+    {
+      "id": "hero",
+      "path": "images/products/apple-iphone-18-pro-max/hero.jpg",
+      "role": "hero",
+      "alt": "Apple iPhone 18 Pro Max in Burgundy showing rear triple cameras and front display",
+      "sourceUrl": "https://www.apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/",
+      "attribution": "Apple Newsroom (Press Release, September 2026)"
+    },
+    {
+      "id": "lineup",
+      "path": "images/products/apple-iphone-18-pro-max/lineup.jpg",
+      "role": "detail",
+      "alt": "Apple iPhone 18 Pro Max color lineup",
+      "sourceUrl": "https://www.apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/",
+      "attribution": "Apple Newsroom (Press Release, September 2026)"
+    }
+  ],
+  "specs": {
+    "displaySizeInches": {
+      "label": "Display Size",
+      "value": 6.9,
+      "displayValue": "6.9\"",
+      "unit": "in"
+    },
+    "refreshRateHz": {
+      "label": "Refresh Rate",
+      "value": 120,
+      "displayValue": "120 Hz",
+      "unit": "Hz",
+      "higherIsBetter": true
+    },
+    "peakBrightnessNits": {
+      "label": "Peak Brightness",
+      "value": 3000,
+      "displayValue": "3,000 nits",
+      "unit": "nits",
+      "higherIsBetter": true
+    },
+    "ramGb": {
+      "label": "RAM",
+      "value": 12,
+      "displayValue": "12 GB",
+      "unit": "GB",
+      "higherIsBetter": true
+    },
+    "storageBaseGb": {
+      "label": "Base Storage",
+      "value": 256,
+      "displayValue": "256 GB",
+      "unit": "GB",
+      "higherIsBetter": true
+    },
+    "mainCameraMp": {
+      "label": "Main Camera",
+      "value": 48,
+      "displayValue": "48 MP (f/1.48–f/4.0)",
+      "unit": "MP",
+      "higherIsBetter": true
+    },
+    "batteryMah": {
+      "label": "Battery (eSIM)",
+      "value": 5567,
+      "displayValue": "5,567 mAh",
+      "unit": "mAh",
+      "higherIsBetter": true
+    },
+    "wiredChargingW": {
+      "label": "Wired Charging",
+      "value": 60,
+      "displayValue": "60 W",
+      "unit": "W",
+      "higherIsBetter": true
+    },
+    "weightGrams": {
+      "label": "Weight",
+      "value": 249,
+      "displayValue": "249 g",
+      "unit": "g",
+      "higherIsBetter": false
+    },
+    "osUpdateYears": {
+      "label": "OS Updates",
+      "value": 7,
+      "displayValue": "7 yrs",
+      "unit": "yrs",
+      "higherIsBetter": true
+    },
+    "waterResistance": {
+      "label": "Water Resistance",
+      "value": "IP68",
+      "displayValue": "IP68"
+    }
+  },
+  "reviews": {
+    "sources": [
+      {
+        "publication": "PCMag",
+        "score": 4.5,
+        "maxScore": 5,
+        "normalizedScore": 90,
+        "quote": "Outstanding battery life, crushing A20 Pro performance, and pro-grade camera updates."
+      },
+      {
+        "publication": "PhoneArena",
+        "score": 8.5,
+        "maxScore": 10,
+        "normalizedScore": 85,
+        "quote": "Massive battery endurance and a variable-aperture main lens, though noticeably heavy."
+      },
+      {
+        "publication": "Mashable",
+        "score": 4.25,
+        "maxScore": 5,
+        "normalizedScore": 85,
+        "quote": "Huge under-the-hood refinements and A20 Pro AI processing offset by price and weight."
+      }
+    ],
+    "averageScore": 87,
+    "tldr": {
+      "summary": "A powerhouse flagship with record iPhone battery life, the 2nm A20 Pro chip, and vapor chamber cooling—held back mainly by its hefty 249 g build and $1,299 starting price.",
+      "pros": [
+        "Class-leading battery endurance (5,567 mAh eSIM)",
+        "2nm A20 Pro chip with vapor chamber cooling",
+        "3,000-nit anti-reflective OLED and variable-aperture 48 MP camera"
+      ],
+      "cons": [
+        "Heavy at 249 g for one-handed use",
+        "Higher $1,299 starting price",
+        "60 W adapter sold separately for peak wired charging"
+      ],
+      "bestFor": "Buyers who prioritize battery life, sustained gaming performance, and pro video/camera control."
+    }
+  }
+}

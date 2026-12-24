@@ -1,0 +1,28 @@
+{
+  "id": "galaxy-a17-5g-vs-moto-g56-5g",
+  "title": "Galaxy A17 5G vs Moto G56 5G",
+  "subtitle": "Best Budget Smartphone Under $250",
+  "category": "smartphones",
+  "tier": "budget",
+  "productIds": ["samsung-galaxy-a17-5g", "motorola-moto-g56-5g"],
+  "featuredMetrics": [
+    "osUpdateYears",
+    "ramGb",
+    "storageBaseGb",
+    "refreshRateHz",
+    "peakBrightnessNits",
+    "batteryMah",
+    "wiredChargingW",
+    "weightGrams",
+    "waterResistance"
+  ],
+  "formats": ["short-vertical", "long-horizontal"],
+  "verdict": {
+    "winnerId": "motorola-moto-g56-5g",
+    "summary": "For $50 more, the Moto G56 5G doubles base RAM (8 GB) and storage (256 GB), adds IP68/IP69 durability, stereo speakers, and a 120 Hz screen. The Galaxy A17 5G wins on price ($199), AMOLED display quality, and a 6-year OS update promise.",
+    "highlights": {
+      "samsung-galaxy-a17-5g": "Best for longevity (6 yrs updates) and AMOLED display at $199",
+      "motorola-moto-g56-5g": "Best hardware specs, IP68/IP69 toughness, and 8/256 GB value"
+    }
+  }
+}
